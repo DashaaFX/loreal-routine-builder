@@ -1,0 +1,650 @@
+/* --------------------------------------------------
+   L'Oréal Routine Builder Styles (Enhanced)
+   Brand Colors: #ff003b (red), #e3a535 (gold)
+   Introduces CSS variables for consistency and easier future tweaks.
+-------------------------------------------------- */
+
+:root {
+  --loreal-red: #ff003b;
+  --loreal-gold: #e3a535;
+  --loreal-dark: #111;
+  --loreal-gray: #666;
+  --loreal-bg: #f9f9f9;
+  --loreal-card-bg: #ffffff;
+}
+
+/* —— basic reset —— */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* —— body + fonts —— */
+body {
+  font-family: "Montserrat", Arial, Helvetica, sans-serif;
+  color: var(--loreal-dark);
+  background: linear-gradient(180deg, #fff 0%, #fff 40%, var(--loreal-bg) 100%);
+  display: flex;
+  justify-content: center;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page-wrapper {
+  width: 90%;
+  max-width: 900px;
+}
+
+/* header */
+.site-header {
+  text-align: center;
+  padding: 54px 20px 16px;
+  position: relative;
+  background: linear-gradient(
+    90deg,
+    var(--loreal-red) 0%,
+    var(--loreal-gold) 100%
+  );
+  color: #fff;
+  border-radius: 0 0 28px 28px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.15);
+}
+
+.logo {
+  width: 240px;
+  margin-bottom: 18px;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25));
+}
+
+.site-title {
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  margin: 0;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* category filter */
+.search-section {
+  margin: 30px 0;
+  display: flex;
+  gap: 16px;
+}
+
+.search-section select {
+  flex: 1;
+  padding: 16px 18px;
+  font-size: 18px;
+  border: 2px solid var(--loreal-red);
+  border-radius: 14px;
+  cursor: pointer;
+  background-color: #fff;
+  font-weight: 500;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+/* product search input */
+#productSearch {
+  flex: 1;
+  padding: 16px 18px;
+  font-size: 18px;
+  border: 2px solid var(--loreal-red);
+  border-radius: 14px;
+  background: #fff;
+  font-weight: 500;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+#productSearch:focus {
+  outline: none;
+  border-color: var(--loreal-gold);
+  box-shadow: 0 0 0 4px rgba(227, 165, 53, 0.25);
+}
+
+/* Clear category button */
+.clear-category-btn {
+  padding: 16px 18px;
+  font-size: 16px;
+  font-weight: 600;
+  border: 2px solid var(--loreal-gold);
+  background: var(--loreal-gold);
+  color: #111;
+  border-radius: 14px;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+  transition: background 0.25s, color 0.25s, border-color 0.25s, transform 0.2s;
+  flex-shrink: 0;
+}
+.clear-category-btn:hover {
+  background: var(--loreal-red);
+  border-color: var(--loreal-red);
+  color: #fff;
+  transform: translateY(-2px);
+}
+.clear-category-btn:focus {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(255, 0, 59, 0.25);
+}
+
+.search-section select:focus {
+  outline: none;
+  border-color: var(--loreal-gold);
+  box-shadow: 0 0 0 4px rgba(227, 165, 53, 0.25);
+}
+
+/* chat section */
+.chatbox {
+  margin: 48px 0;
+  border: 2px solid var(--loreal-gold);
+  border-radius: 20px;
+  padding: 30px 26px 26px;
+  background: var(--loreal-card-bg);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  position: relative;
+}
+
+.chatbox h2 {
+  font-size: 20px;
+  margin: 0 0 20px 0;
+  font-weight: 600;
+  color: var(--loreal-red);
+  letter-spacing: 0.5px;
+}
+
+.chat-window {
+  padding: 20px 22px;
+  font-size: 17px;
+  line-height: 1.5;
+  height: 260px;
+  overflow-y: auto;
+  background: #fff8f8;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  margin-bottom: 22px;
+}
+
+/* placeholder message */
+.placeholder-message {
+  width: 100%;
+  text-align: center;
+  padding: 40px;
+  color: #666;
+  font-size: 18px;
+}
+
+/* Show All Products button */
+.show-all-btn {
+  margin-top: 20px;
+  background: linear-gradient(
+    90deg,
+    var(--loreal-red) 0%,
+    var(--loreal-gold) 100%
+  );
+  color: #fff;
+  border: none;
+  padding: 14px 28px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 28px;
+  cursor: pointer;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.15);
+  transition: transform 0.25s, filter 0.25s;
+}
+.show-all-btn:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.05);
+}
+.show-all-btn:focus {
+  outline: 3px solid var(--loreal-gold);
+  outline-offset: 3px;
+}
+
+/* input row */
+.chat-form {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.chat-form input {
+  flex: 1;
+  padding: 12px;
+  font-size: 18px;
+  border: none;
+  border-bottom: 2px solid #ccc;
+  background: transparent;
+}
+
+.chat-form input:focus {
+  outline: none;
+  border-bottom-color: #000;
+}
+
+.chat-form button {
+  font-size: 18px;
+  background: var(--loreal-red);
+  color: #fff;
+  border: none;
+  padding: 12px;
+  width: 54px;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+  border-radius: 16px;
+  box-shadow: 0 4px 14px rgba(255, 0, 59, 0.25);
+}
+
+.chat-form button:hover {
+  background: var(--loreal-gold);
+  transform: translateY(-2px);
+}
+
+.chat-form button:focus {
+  outline: 3px solid var(--loreal-gold);
+  outline-offset: 2px;
+}
+
+/* visually hidden */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* footer */
+.site-footer {
+  margin: 60px 0 40px;
+  text-align: center;
+  font-size: 14px;
+  color: #666;
+}
+
+.site-footer nav {
+  margin-top: 12px;
+}
+
+.site-footer a {
+  margin: 0 8px;
+  color: #000;
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  color: #666666;
+}
+
+/* products grid */
+.products-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin: 42px 0;
+}
+
+.product-card {
+  flex: 0 1 calc(33.333% - 16px);
+  border: 1px solid #ddd;
+  padding: 16px 16px 14px;
+  border-radius: 18px;
+  display: flex;
+  gap: 16px;
+  min-height: 170px;
+  background: var(--loreal-card-bg);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  position: relative;
+  transition: box-shadow 0.25s, border-color 0.25s, transform 0.2s;
+  cursor: pointer;
+}
+.product-card:hover {
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+  transform: translateY(-3px);
+  border-color: var(--loreal-gold);
+}
+
+.product-card img {
+  width: 108px;
+  height: 108px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+.product-card .product-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 108px;
+}
+
+.product-card h3 {
+  font-size: 15px;
+  margin: 0 0 8px;
+  font-weight: 600;
+  color: var(--loreal-dark);
+}
+
+.product-card p {
+  font-size: 13px;
+  color: var(--loreal-gray);
+  line-height: 1.3;
+}
+
+/* selected products */
+
+/* --- Enhanced selection styling (brand colors) --- */
+.product-card.selected {
+  border: 2px solid var(--loreal-red);
+  box-shadow: 0 0 0 4px rgba(255, 0, 59, 0.15);
+}
+
+/* Description toggle button */
+.desc-toggle-btn {
+  background: var(--loreal-red);
+  color: #fff;
+  border: none;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 20px;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: background 0.25s;
+}
+.desc-toggle-btn:hover {
+  background: var(--loreal-gold);
+}
+.desc-toggle-btn:focus {
+  outline: 2px solid var(--loreal-gold);
+  outline-offset: 2px;
+}
+
+/* Product description panel */
+.product-description {
+  margin-top: 10px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--loreal-gray);
+  background: #fff8f8;
+  border: 1px solid #f2d2d6;
+  border-radius: 10px;
+  padding: 10px 12px;
+  max-height: 180px;
+  overflow-y: auto;
+}
+.product-description.hidden {
+  display: none;
+}
+
+.product-card .selection-indicator {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  background: var(--loreal-red);
+  color: #fff;
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 16px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  font-weight: 600;
+}
+
+.product-card.selected .selection-indicator {
+  opacity: 1;
+}
+
+.product-card:focus {
+  outline: 3px solid var(--loreal-gold);
+  outline-offset: 2px;
+}
+
+/* Selected product list item improvements */
+.selected-product-item {
+  background: linear-gradient(
+    90deg,
+    var(--loreal-red) 0%,
+    var(--loreal-gold) 100%
+  );
+  color: #fff;
+  border: none;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+  padding: 10px 14px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.selected-product-item .selected-name {
+  font-weight: 600;
+}
+.selected-product-item .remove-btn {
+  background: rgba(255, 255, 255, 0.25);
+  color: #fff;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  transition: background 0.2s;
+}
+.selected-product-item .remove-btn:hover {
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.empty-selected {
+  font-style: italic;
+  color: #666;
+  padding: 4px 0;
+}
+.selected-products {
+  margin: 50px 0 40px;
+  padding: 26px 24px 20px;
+  border: 2px solid var(--loreal-gold);
+  border-radius: 24px;
+  background: #fffdf8;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.selected-products h2 {
+  font-size: 20px;
+  margin: 0 0 18px;
+  font-weight: 600;
+  color: var(--loreal-red);
+}
+
+#selectedProductsList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.generate-btn {
+  width: 100%;
+  margin-top: 24px;
+  padding: 18px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--loreal-red);
+  border: none;
+  border-radius: 18px;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+  box-shadow: 0 4px 16px rgba(255, 0, 59, 0.25);
+}
+
+.generate-btn:hover {
+  background: var(--loreal-gold);
+  transform: translateY(-3px);
+}
+
+.generate-btn i {
+  margin-right: 10px;
+}
+
+/* Clear All button */
+.clear-all-btn {
+  margin-top: 12px;
+  background: var(--loreal-gold);
+  border: none;
+  color: #111;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: background 0.25s;
+}
+.clear-all-btn:hover {
+  background: var(--loreal-red);
+  color: #fff;
+}
+.clear-all-btn:focus {
+  outline: 2px solid var(--loreal-red);
+  outline-offset: 2px;
+}
+
+/* Chat messages */
+.chat-message {
+  margin-bottom: 12px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  line-height: 1.4;
+}
+.chat-message.user {
+  background: var(--loreal-red);
+  color: #fff;
+  align-self: flex-end;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+.chat-message.ai {
+  background: #fff;
+  border: 1px solid #eee;
+  color: #222;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+/* Modal Styles */
+.modal.hidden {
+  display: none;
+}
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.modal-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(3px);
+}
+.modal-content {
+  position: relative;
+  background: #ffffff;
+  width: min(860px, 92%);
+  max-height: 85vh;
+  overflow-y: auto;
+  border-radius: 28px;
+  padding: 34px 38px 40px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+  animation: modalFade 0.35s ease;
+}
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 18px;
+  background: var(--loreal-red);
+  color: #fff;
+  border: none;
+  width: 40px;
+  height: 40px;
+  font-size: 24px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(255, 0, 59, 0.3);
+  transition: background 0.25s;
+}
+.modal-close:hover {
+  background: var(--loreal-gold);
+}
+.modal-image {
+  width: 140px;
+  height: 140px;
+  object-fit: contain;
+  float: right;
+  margin: 0 0 16px 24px;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.15));
+}
+.modal-title {
+  font-size: 28px;
+  margin: 0 0 12px;
+  font-weight: 600;
+  color: var(--loreal-red);
+}
+.modal-brand {
+  font-size: 16px;
+  margin: 0 0 6px;
+  font-weight: 500;
+  color: var(--loreal-dark);
+}
+.modal-category {
+  font-size: 14px;
+  margin: 0 0 18px;
+  color: var(--loreal-gold);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.modal-description {
+  font-size: 15px;
+  line-height: 1.55;
+  color: #333;
+  white-space: pre-line;
+}
+@keyframes modalFade {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (max-width: 600px) {
+  .modal-image {
+    float: none;
+    display: block;
+    margin: 0 auto 20px;
+  }
+  .modal-content {
+    padding: 26px 24px 32px;
+  }
+  .modal-title {
+    font-size: 22px;
+  }
+}
